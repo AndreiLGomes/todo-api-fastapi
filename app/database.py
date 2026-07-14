@@ -2,14 +2,14 @@ from sqlmodel import Session, SQLModel, create_engine
 
 # URL de conexão do SQLite: "sqlite:///tasks.db" cria (ou reaproveita) um
 # arquivo chamado tasks.db na raiz do projeto. Como é um arquivo em disco,
-# os dados sobrevivem a reinicios do servidor.
+# os dados sobrevivem a reinícios do servidor.
 DATABASE_URL = "sqlite:///tasks.db"
 
 # echo=False evita que o SQLAlchemy imprima cada comando SQL no terminal.
 # Mude para True temporariamente se quiser debugar as queries geradas.
-# connect_args é necessário só para SQLite: por padrao ele bloqueia o uso
-# da mesma conexao em threads diferentes, e o FastAPI pode atender
-# requisicoes em threads diferentes.
+# connect_args é necessário só para SQLite: por padrão ele bloqueia o uso
+# da mesma conexão em threads diferentes, e o FastAPI pode atender
+# requisições em threads diferentes.
 engine = create_engine(
     DATABASE_URL, echo=False, connect_args={"check_same_thread": False}
 )
@@ -18,7 +18,7 @@ engine = create_engine(
 def create_db_and_tables() -> None:
     # Olha todas as classes SQLModel com table=True (hoje, só Task) e cria
     # as tabelas correspondentes no banco, caso ainda não existam.
-    # É chamada uma vez, na inicialização da aplicacao (ver app/main.py).
+    # É chamada uma vez, na inicialização da aplicação (ver app/main.py).
     SQLModel.metadata.create_all(engine)
 
 

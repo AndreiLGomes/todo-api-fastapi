@@ -100,7 +100,7 @@ Resposta (200 OK):
 Se o id não existir, resposta (404 Not Found):
 ```json
 {
-  "detail": "Tarefa com id 99 nao encontrada"
+  "detail": "Tarefa com id 99 não encontrada"
 }
 ```
 
@@ -133,7 +133,7 @@ Resposta: `204 No Content` (sem corpo)
 Se o id não existir, resposta (404 Not Found):
 ```json
 {
-  "detail": "Tarefa com id 99 nao encontrada"
+  "detail": "Tarefa com id 99 não encontrada"
 }
 ```
 
@@ -141,8 +141,9 @@ Se o id não existir, resposta (404 Not Found):
 
 ```
 app/
-├── main.py       # cria a aplicacao FastAPI e inclui as rotas
-├── database.py   # conexao com o SQLite
+├── __init__.py   # marca a pasta como um pacote Python
+├── main.py       # cria a aplicação FastAPI e inclui as rotas
+├── database.py   # conexão com o SQLite
 ├── models.py     # modelos de dados (SQLModel)
 └── routes.py     # rotas do CRUD de tarefas
 ```

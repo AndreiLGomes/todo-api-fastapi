@@ -7,7 +7,9 @@ class TaskBase(SQLModel):
     # Classe base com o campo compartilhado por todas as variações de Task.
     # SQLModel usa herança para evitar repetir a definição de "title" em
     # cada classe — TaskBase não vira uma tabela por si só (não tem table=True).
-    title: str
+    # min_length=1 faz o Pydantic rejeitar título vazio ("") automaticamente,
+    # respondendo 422 antes mesmo de este código ser executado.
+    title: str = Field(min_length=1)
 
 
 class Task(TaskBase, table=True):
