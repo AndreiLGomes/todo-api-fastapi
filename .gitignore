@@ -4,3 +4,6 @@ venv/
 .venv/
 tasks.db
 .env
+docs/
+.claude/
+.superpowers/
